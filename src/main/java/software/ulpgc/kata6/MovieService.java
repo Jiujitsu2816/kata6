@@ -9,7 +9,7 @@ public class MovieService {
         this.repository = repository;
     }
 
-    public List<Movie> findByGenre(String genre) {
-        return repository.findByGenre(genre);
+    public List<Movie> findReleasedAfter(int year) {
+        return repository.findReleasedAfter(year);
     }
 }

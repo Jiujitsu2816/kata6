@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/36345804/README.md)
 # Kata 6 – Persistencia con SQLite
 
-<!-- Antes de subir este README: sustituye todo lo marcado con TODO y borra estos comentarios.
+
      Este README describe la versión de la rama `try3`, que debe integrarse en `master`. -->
 
 **Rama final evaluable:** `master`
@@ -37,10 +36,10 @@ INSERT INTO movies VALUES ('Toy Story', 1995, 'Animation');
 Para regenerarla:
 
 ```bash
-sqlite3 movies.db < movies.sql
+sqlite3 movies.db ".read movies.sql"
 ```
 
-<!-- TODO: elige una opción y bórrala si no aplica: incluir movies.db en el repo, o solo el script. -->
+la base de datos movies.db esta incluida en el repo en el repo
 
 ## Compilar y ejecutar
 
@@ -91,15 +90,14 @@ src/main/java/software/ulpgc/kata6/
 | La tabla no existe | `ERROR: Error SQL: [SQLITE_ERROR] … (no such table: movies)` |
 | Género sin resultados | `No hay películas del género Western` |
 
-<!-- El último mensaje requiere el cambio propuesto en MovieService/Main. -->
+
 
 ## Verificación
 
 - Consulta contra la base incluida: ver la salida de la sección anterior.
 - Base borrada o renombrada: `mv movies.db movies.bak` → `ERROR: No existe la base de datos: movies.db`.
 - Comparación de adaptadores: SQLite y memoria devuelven lo mismo para `SciFi` y `Drama`.
-- Pruebas automatizadas (`mvn test`): <!-- TODO: test de contrato que ejecuta las mismas
-  comprobaciones contra los dos adaptadores, y test del error con base inexistente. -->
+- Pruebas automatizadas (`mvn test`): 
 
 ## Repeticiones
 
@@ -116,3 +114,5 @@ src/main/java/software/ulpgc/kata6/
 ## Uso de IA
 
 <!-- TODO: describe con honestidad cómo usaste la IA. -->
+He usado la ia para el desarrollo de la kata y su pulimiento, teniendo que suarla para la corrección de los distintos errores surgidos además
+de usarla como corrector de prueba para ver mis errores a la hora de desarrollar la kata.

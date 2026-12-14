@@ -13,13 +13,14 @@ public class SqliteMovieRepository implements MovieRepository {
     }
 
     @Override
-    public List<Movie> findByGenre(String genre) {
+    public List<Movie> findReleasedAfter(int year) {
         if (!new File(path).exists())
             throw new RepositoryException("No existe la base de datos: " + path);
-        String sql = "SELECT title, year, genre FROM movies WHERE genre = ?";
+
+        String sql = "SELECT title, year, genre FROM movies WHERE year > ?";
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + path);
              PreparedStatement st = conn.prepareStatement(sql)) {
-            st.setString(1, genre);
+            st.setInt(1, year);
             try (ResultSet rs = st.executeQuery()) {
                 List<Movie> movies = new ArrayList<>();
                 while (rs.next()) movies.add(toMovie(rs));
