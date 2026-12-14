@@ -16,6 +16,9 @@ out/
 *.class
 *.jar
 .idea/
+*.log
+bin/
+*.war
 
 ### Eclipse ###
 .apt_generated
