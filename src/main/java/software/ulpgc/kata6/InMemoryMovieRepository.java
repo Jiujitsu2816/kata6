@@ -13,4 +13,9 @@ public class InMemoryMovieRepository implements MovieRepository {
     public List<Movie> findByGenre(String genre) {
         return movies.stream().filter(m -> m.genre().equals(genre)).toList();
     }
+
+    @Override
+    public List<Movie> findReleasedAfter(int year) {
+        return movies.stream().filter(m -> m.year() > year).toList();
+    }
 }
