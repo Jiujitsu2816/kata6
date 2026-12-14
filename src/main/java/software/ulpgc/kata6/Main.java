@@ -15,9 +15,13 @@ public class Main {
             return;
         }
 
-        MovieRepository repo = source.equals("memory")
-                ? new InMemoryMovieRepository()
-                : new SqliteMovieRepository("movies.db");
+        MovieRepository repo;
+        if (source.equals("sqlite")) repo = new SqliteMovieRepository("movies.db");
+        else if (source.equals("memory")) repo = new InMemoryMovieRepository();
+        else {
+            System.err.println("ERROR: origen desconocido '" + source + "' (usa sqlite o memory)");
+            return;
+        }
 
         System.out.println("== Origen: " + source + " | Posteriores a: " + year + " ==");
         try {

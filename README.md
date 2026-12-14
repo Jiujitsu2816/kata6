@@ -127,8 +127,7 @@ src/test/java/software/ulpgc/kata6/
 |---|---|---|
 | 1 | `rep1` (rama `try1`) | Primera versión: puerto, adaptador SQLite y adaptador en memoria (paquete `sofware`) |
 | 2 | `rep2` (rama `2`) | Misma solución con el paquete corregido a `software` |
-| 3 | `rep3` (rama `try3`) | `DROP TABLE IF EXISTS` en el script y género pasado por argumento |
-| 4 | `rep4` (`master`) | Nueva consulta parametrizada `findReleasedAfter(int year)`, excepción propia y tests de contrato |
+| 3 | `rep3` (`master`) | Nueva consulta parametrizada `findReleasedAfter(int year)`, excepción propia y tests de contrato |
 
 ## Vídeo
 
