@@ -10,7 +10,7 @@ public class InMemoryMovieRepository implements MovieRepository {
             new Movie("Toy Story", 1995, "Animation"));
 
     @Override
-    public List<Movie> findReleasedAfter(int year) {
-        return movies.stream().filter(m -> m.year() > year).toList();
+    public List<Movie> findByGenre(String genre) {
+        return movies.stream().filter(m -> m.genre().equals(genre)).toList();
     }
 }

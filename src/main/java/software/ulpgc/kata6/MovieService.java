@@ -12,4 +12,7 @@ public class MovieService {
     public List<Movie> findReleasedAfter(int year) {
         return repository.findReleasedAfter(year);
     }
+    public List<Movie> findByGenre(String genre) {
+        return repository.findByGenre(genre);
+    }
 }
