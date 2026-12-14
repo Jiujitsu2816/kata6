@@ -1,5 +1,7 @@
 package software.ulpgc.kata6;
 
+import java.util.List;
+
 public class MovieService {
     private final MovieRepository repository;
 
@@ -7,7 +9,7 @@ public class MovieService {
         this.repository = repository;
     }
 
-    public void printGenre(String genre) {
-        repository.findByGenre(genre).forEach(System.out::println);
+    public List<Movie> findByGenre(String genre) {
+        return repository.findByGenre(genre);
     }
 }

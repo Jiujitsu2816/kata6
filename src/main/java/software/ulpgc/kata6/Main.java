@@ -1,5 +1,7 @@
 package software.ulpgc.kata6;
 
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         String source = args.length > 0 ? args[0] : "sqlite";
@@ -11,8 +13,10 @@ public class Main {
 
         System.out.println("== Origen: " + source + " | Género: " + genre + " ==");
         try {
-            new MovieService(repo).printGenre(genre);
-        } catch (RuntimeException e) {
+            List<Movie> movies = new MovieService(repo).findByGenre(genre);
+            if (movies.isEmpty()) System.out.println("No hay películas del género " + genre);
+            else movies.forEach(System.out::println);
+        } catch (RepositoryException e) {
             System.err.println("ERROR: " + e.getMessage());
         }
     }
