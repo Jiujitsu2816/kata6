@@ -15,8 +15,7 @@ public class SqliteMovieRepository implements MovieRepository {
     @Override
     public List<Movie> findByGenre(String genre) {
         if (!new File(path).exists())
-            throw new RuntimeException("No existe la base de datos: " + path);
-
+            throw new RepositoryException("No existe la base de datos: " + path);
         String sql = "SELECT title, year, genre FROM movies WHERE genre = ?";
         try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + path);
              PreparedStatement st = conn.prepareStatement(sql)) {
@@ -27,7 +26,7 @@ public class SqliteMovieRepository implements MovieRepository {
                 return movies;
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Error SQL: " + e.getMessage(), e);
+            throw new RepositoryException("Error SQL: " + e.getMessage(), e);
         }
     }
 
